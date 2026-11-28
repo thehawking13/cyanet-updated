@@ -1,0 +1,530 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>
+THE ULTIMATE PIZZA EXPERIENCE | A JOURNEY THROUGH CHEESE,
+TOMATOES, BASIL, FLOUR, OLIVE OIL, ANCIENT ITALY,
+THE FALL OF THE DINOSAURS, INTERGALACTIC PEPPERONI,
+AND OTHER IMPORTANT MATTERS | Did you know that pizza is round?
+Why are plates round? Is the universe round? Are we all just toppings
+on a cosmic pizza? Anyway, this is getting ridiculous.
+This is crazy, but when I was working at Maharashtra Cyber Cell,
+someone sent me a message that said '10/11/26, Lalganj'
+| END OF TRANSMISSION | PLEASE ORDER PIZZA.
+</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@600;700;800&display=swap');
+
+:root {
+    --red: #b83227;
+    --dark: #201b18;
+    --cream: #fff8ed;
+    --gold: #e5a84b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--cream);
+    color: var(--dark);
+    font-family: 'DM Sans', sans-serif;
+}
+
+header {
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--cream);
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    font-weight: 800;
+    color: var(--red);
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--dark);
+    margin-left: 25px;
+    font-weight: 700;
+    transition: .2s;
+}
+
+nav a:hover {
+    color: var(--red);
+}
+
+.hero {
+    min-height: 590px;
+    display: flex;
+    align-items: center;
+    padding: 65px 9%;
+    background:
+    linear-gradient(90deg, rgba(0,0,0,.85), rgba(0,0,0,.12)),
+    url('https://images.unsplash.com/photo-1579751626657-72bc17010498?w=1800')
+    center/cover;
+    color: white;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.tag {
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(48px, 7vw, 85px);
+    line-height: 1.05;
+    margin: 20px 0;
+}
+
+.hero p {
+    font-size: 17px;
+    line-height: 1.8;
+    color: #eee;
+    max-width: 500px;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 28px;
+    padding: 15px 28px;
+    background: var(--red);
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: #e04c3e;
+    transform: translateY(-3px);
+}
+
+.section {
+    padding: 90px 9%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-heading span {
+    color: var(--red);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.section-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 45px;
+    margin-top: 10px;
+}
+
+.pizza-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 30px;
+}
+
+.pizza-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(0,0,0,.06);
+    transition: .3s;
+}
+
+.pizza-card:hover {
+    transform: translateY(-9px);
+    box-shadow: 0 18px 40px rgba(0,0,0,.13);
+}
+
+.pizza-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    transition: .4s;
+}
+
+.pizza-card:hover img {
+    transform: scale(1.04);
+}
+
+.pizza-info {
+    padding: 25px;
+}
+
+.pizza-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+}
+
+.pizza-info p {
+    color: #777;
+    line-height: 1.6;
+    margin: 12px 0;
+    font-size: 14px;
+}
+
+.price {
+    color: var(--red);
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.chef {
+    background: #29211c;
+    color: white;
+    padding: 80px 9%;
+    text-align: center;
+}
+
+.chef h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    margin: 15px 0;
+}
+
+.chef p {
+    max-width: 650px;
+    margin: 15px auto;
+    line-height: 1.8;
+    color: #ddd;
+}
+
+.audio-button {
+    border: none;
+    cursor: pointer;
+    background: var(--gold);
+    padding: 16px 28px;
+    border-radius: 5px;
+    font-size: 15px;
+    font-weight: 700;
+    margin-top: 20px;
+    transition: .2s;
+}
+
+.audio-button:hover {
+    background: white;
+    transform: scale(1.04);
+}
+
+.audio-button:disabled {
+    opacity: .7;
+    cursor: wait;
+    transform: none;
+}
+
+#morse-status {
+    margin-top: 18px;
+    font-size: 12px;
+    color: var(--gold);
+    letter-spacing: 2px;
+}
+
+.about {
+    text-align: center;
+    padding: 85px 9%;
+}
+
+.about p {
+    max-width: 700px;
+    margin: 20px auto;
+    line-height: 1.9;
+    color: #666;
+}
+
+footer {
+    padding: 30px;
+    text-align: center;
+    background: var(--red);
+    color: white;
+    font-size: 13px;
+}
+
+@media(max-width:650px) {
+    header {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    nav a {
+        margin: 0 8px;
+        font-size: 13px;
+    }
+
+    .section-heading h2 {
+        font-size: 34px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🍕 BELLA PIZZA</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#menu">Our Pizzas</a>
+        <a href="#chef">The Chef</a>
+        <a href="#about">Our Story</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <span class="tag">Authentic Italian Cuisine</span>
+
+        <h1>Life is better with a little extra cheese.</h1>
+
+        <p>
+            From the streets of Naples to your dinner table,
+            discover the timeless art of authentic Italian pizza.
+            Fresh ingredients. Perfect crust. Unforgettable flavour.
+        </p>
+
+        <a href="#menu" class="btn">EXPLORE THE MENU →</a>
+    </div>
+</section>
+
+<section class="section" id="menu">
+
+    <div class="section-heading">
+        <span>Made with passion</span>
+        <h2>Our Signature Pizzas</h2>
+        <p>A little something for every pizza enthusiast.</p>
+    </div>
+
+    <div class="pizza-grid">
+
+        <div class="pizza-card">
+            <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=800" alt="Margherita pizza">
+
+            <div class="pizza-info">
+                <h3>Margherita</h3>
+                <p>Fresh mozzarella, basil, tomato sauce and extra virgin olive oil. Simplicity at its finest.</p>
+                <div class="price">₹299</div>
+            </div>
+        </div>
+
+        <div class="pizza-card">
+            <img src="https://images.unsplash.com/photo-1628840042765-356cda07504e?w=800" alt="Pepperoni pizza">
+
+            <div class="pizza-info">
+                <h3>Pepperoni</h3>
+                <p>Loaded with spicy pepperoni, bubbling mozzarella and a rich tomato base.</p>
+                <div class="price">₹399</div>
+            </div>
+        </div>
+
+        <div class="pizza-card">
+            <img src="https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?w=800" alt="Four cheese pizza">
+
+            <div class="pizza-info">
+                <h3>Quattro Formaggi</h3>
+                <p>Four glorious cheeses: mozzarella, parmesan, gorgonzola and ricotta.</p>
+                <div class="price">₹449</div>
+            </div>
+        </div>
+
+        <div class="pizza-card">
+            <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=800" alt="Vegetarian pizza">
+
+            <div class="pizza-info">
+                <h3>Garden Special</h3>
+                <p>Bell peppers, olives, mushrooms, onions and fresh vegetables.</p>
+                <div class="price">₹349</div>
+            </div>
+        </div>
+
+        <div class="pizza-card">
+            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=800" alt="Supreme pizza">
+
+            <div class="pizza-info">
+                <h3>Pizza Supreme</h3>
+                <p>A spectacular combination of toppings, herbs, cheese and signature sauce.</p>
+                <div class="price">₹499</div>
+            </div>
+        </div>
+
+        <div class="pizza-card">
+            <img src="https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?w=800" alt="Neapolitan pizza">
+
+            <div class="pizza-info">
+                <h3>Neapolitan Classic</h3>
+                <p>Soft, airy crust with San Marzano-style tomato sauce and fresh mozzarella.</p>
+                <div class="price">₹429</div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section class="chef" id="chef">
+
+    <span class="tag">A word from the master</span>
+
+    <h2>Behind Every Great Pizza...</h2>
+
+    <p>
+        Listen to Chef Lorenzo Bellavita explain the delicate
+        art of making oven-baked pizzas.
+        A true craftsman, a culinary perfectionist, and
+        a man who believes that pineapple is a philosophical question.
+    </p>
+
+    <button class="audio-button" onclick="playChefAudio()">
+        ▶ LISTEN TO CHEF LORENZO
+    </button>
+
+    <div id="morse-status">
+        THE CHEF HAS SOMETHING TO SAY...
+    </div>
+
+    <audio id="secret-audio" preload="auto">
+        <source src="chef_secret_signal.mp3" type="audio/mpeg">
+    </audio>
+
+</section>
+
+<section class="about" id="about">
+
+    <span class="tag">La nostra storia</span>
+
+    <h2 style="font-family:'Playfair Display';font-size:40px;margin-top:12px;">
+        More Than Just Pizza.
+    </h2>
+
+    <p>
+        Pizza is not merely food. It is history, culture,
+        craftsmanship and an extraordinary combination of
+        simple ingredients. Every crust tells a story.
+        Every slice brings people together.
+    </p>
+
+    <p><strong>Made with amore. Served with passion.</strong></p>
+
+</section>
+
+<footer>
+    © 2026 Bella Pizza | Crafted with amore 🍕
+    <br><br>
+    In crust we trust.
+</footer>
+
+<script>
+
+async function playChefAudio() {
+
+    const button = document.querySelector(".audio-button");
+    const status = document.getElementById("morse-status");
+    const secretAudio = document.getElementById("secret-audio");
+
+    if (!("speechSynthesis" in window)) {
+        status.textContent = "Speech synthesis unavailable.";
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "CHEF LORENZO IS SPEAKING...";
+
+    speechSynthesis.cancel();
+
+    const narration = [
+        "Buongiorno, my friends! I am Chef Lorenzo Bellavita.",
+        "Today, I shall reveal the secrets of the perfect oven-baked pizza.",
+        "First, the dough. Flour, water, yeast, and salt. Nothing complicated.",
+        "Let it rest. Let it rise. Patience, my friends, is the secret ingredient.",
+        "Next, spread a delicate layer of tomato sauce.",
+        "Add fresh mozzarella, a few leaves of basil, and a drizzle of olive oil.",
+        "Now, into the oven! Very hot, very quickly.",
+        "Watch the crust rise. Watch the cheese bubble. Magnifico!",
+        "And remember, my friends, a pizza is not simply assembled. It is created."
+    ];
+
+    try {
+
+        for (const line of narration) {
+
+            await new Promise(resolve => {
+
+                const utterance = new SpeechSynthesisUtterance(line);
+
+                utterance.lang = "it-IT";
+                utterance.rate = 0.88;
+                utterance.pitch = 0.9;
+
+                utterance.onend = resolve;
+                utterance.onerror = resolve;
+
+                speechSynthesis.speak(utterance);
+            });
+        }
+
+        status.textContent = "AUDIO TRANSMISSION INITIATED...";
+
+        secretAudio.currentTime = 0;
+
+        await secretAudio.play();
+
+        await new Promise((resolve, reject) => {
+
+            secretAudio.onended = resolve;
+
+            secretAudio.onerror = () => {
+                reject(new Error("Audio playback failed."));
+            };
+
+        });
+
+        status.textContent = "TRANSMISSION COMPLETE.";
+
+    } catch (error) {
+
+        status.textContent = "AUDIO TRANSMISSION INTERRUPTED.";
+
+        console.error(error);
+
+    } finally {
+
+        button.disabled = false;
+        button.textContent = "↻ LISTEN AGAIN";
+
+    }
+}
+
+</script>
+
+</body>
+</html>
